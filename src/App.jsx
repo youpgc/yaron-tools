@@ -1,11 +1,23 @@
 import { HashRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { Braces, Palette, Wrench, ArrowLeft } from 'lucide-react';
+import { Braces, Palette, Wrench, ArrowLeft, Binary, Globe, Clock, Code, Shield, Fingerprint } from 'lucide-react';
 import JsonTool from './pages/JsonTool';
 import ColorTool from './pages/ColorTool';
+import Base64Tool from './pages/Base64Tool';
+import UrlTool from './pages/UrlTool';
+import TimestampTool from './pages/TimestampTool';
+import RegexTool from './pages/RegexTool';
+import PasswordTool from './pages/PasswordTool';
+import HashTool from './pages/HashTool';
 
 const tools = [
-  { id: 'json', name: 'JSON 转换', desc: '格式化、压缩、校验、JSON与XML/YAML互转', icon: Braces, color: 'from-amber-500 to-orange-600' },
+  { id: 'json', name: 'JSON 转换', desc: '格式化、压缩、校验、JSON与XML/YAML/CSV互转', icon: Braces, color: 'from-amber-500 to-orange-600' },
   { id: 'color', name: '颜色转换', desc: 'HEX、RGB、HSL、CMYK 多格式互转', icon: Palette, color: 'from-pink-500 to-rose-600' },
+  { id: 'base64', name: 'Base64 编解码', desc: '文本与Base64互转，支持文件编码、URL-safe模式', icon: Binary, color: 'from-cyan-500 to-blue-600' },
+  { id: 'url', name: 'URL 编解码', desc: 'URL编码解码、解析URL组成部分', icon: Globe, color: 'from-emerald-500 to-teal-600' },
+  { id: 'timestamp', name: '时间戳转换', desc: 'Unix时间戳与日期互转，实时显示当前时间戳', icon: Clock, color: 'from-violet-500 to-purple-600' },
+  { id: 'regex', name: '正则表达式', desc: '实时匹配高亮、捕获组显示、常用正则速查', icon: Code, color: 'from-orange-500 to-red-600' },
+  { id: 'password', name: '密码生成器', desc: '安全随机密码生成，自定义长度和字符类型', icon: Shield, color: 'from-red-500 to-pink-600' },
+  { id: 'hash', name: '哈希计算', desc: 'MD5、SHA-1、SHA-256、SHA-512 文本/文件哈希', icon: Fingerprint, color: 'from-blue-500 to-indigo-600' },
 ];
 
 function Home() {
@@ -40,7 +52,7 @@ function Home() {
               key={tool.id}
               to={`/${tool.id}`}
               className="group relative bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-2xl p-7 hover:border-[var(--color-border-hover)] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-500/5 animate-slide-up"
-              style={{ animationDelay: `${0.15 + i * 0.08}s` }}
+              style={{ animationDelay: `${0.15 + i * 0.06}s` }}
             >
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${tool.color} flex items-center justify-center mb-5 shadow-lg`}>
                 <tool.icon className="w-6 h-6 text-white" />
@@ -100,6 +112,12 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/json" element={<ToolLayout><JsonTool /></ToolLayout>} />
         <Route path="/color" element={<ToolLayout><ColorTool /></ToolLayout>} />
+        <Route path="/base64" element={<ToolLayout><Base64Tool /></ToolLayout>} />
+        <Route path="/url" element={<ToolLayout><UrlTool /></ToolLayout>} />
+        <Route path="/timestamp" element={<ToolLayout><TimestampTool /></ToolLayout>} />
+        <Route path="/regex" element={<ToolLayout><RegexTool /></ToolLayout>} />
+        <Route path="/password" element={<ToolLayout><PasswordTool /></ToolLayout>} />
+        <Route path="/hash" element={<ToolLayout><HashTool /></ToolLayout>} />
       </Routes>
     </HashRouter>
   );
